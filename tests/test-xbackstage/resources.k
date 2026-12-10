@@ -27,7 +27,9 @@ _xeks = platformawsv1alpha1.XEKS {
             version: "1.31"
         }
         writeConnectionSecretToRef: {
-            name: "test123"
+            # The XR's metadata.uid: the render harness replaces the example's
+            # uid with a fake one derived from the XR's GVK, namespace and name.
+            name: "52800f50-08c2-55c1-bb34-c58a160537b3"
             namespace: "crossplane-system"
         }
     }
