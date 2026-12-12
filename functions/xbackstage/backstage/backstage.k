@@ -3,7 +3,7 @@ import models.io.crossplane.apiextensions.v1alpha1 as apiextensionsv1alpha1
 
 import utils
 import crypto
-import strategic_merge_patch as s
+import json_merge_patch as p
 
 backstage = lambda config: Backstage -> any {
     """
@@ -76,7 +76,7 @@ backstage = lambda config: Backstage -> any {
                                         }
                                     }
                                 ]
-                                appConfig: s.merge({
+                                appConfig: p.merge({
                                     app: {
                                         baseUrl: "https://{}".format(config.ingress.host)
                                         title: "upbound solution-idp"

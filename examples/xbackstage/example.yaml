@@ -2,7 +2,6 @@ apiVersion: sa.upbound.io/v1alpha1
 kind: XBackstage
 metadata:
   name: solution-idp
-  uid: test123
 spec:
   parameters:
     id: "solution-idp-non-prod-frontend"
