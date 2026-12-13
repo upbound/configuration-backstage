@@ -27,15 +27,19 @@ _test1 = metav1alpha1.CompositionTest {
 _test2 = metav1alpha1.CompositionTest {
     metadata.name: "lb-create"
     **_spec
+    # Observed resources need a name: the render harness looks them up by name
+    # and ignores any it can't find.
     spec.observedResources: [
          platformawsv1alpha1.XEKS{
             **resources._xeks
+            metadata.name = "solution-idp-xeks"
             status: {
                 conditions: conditions._readyConditions
             }
         }
         platformawsv1alpha1.XNetwork{
             **resources._xnetwork
+            metadata.name = "solution-idp-xnetwork"
             status: {
                 vpcId: "test123"
                 conditions: conditions._readyConditions
@@ -68,6 +72,7 @@ _test3 = metav1alpha1.CompositionTest {
     spec.observedResources: _test2.spec.observedResources + [
         helmv1beta1.Release {
             **resources._lbcontoller
+            metadata.name = "solution-idp-lb-controller"
             status: {
                 conditions: conditions._readyConditions
                 atProvider: {
@@ -88,6 +93,7 @@ _test4: metav1alpha1.CompositionTest {
     spec.observedResources: _test3.spec.observedResources + [
         helmv1beta1.Release {
             **resources._certmanager
+            metadata.name = "solution-idp-cert-manager"
             status: {
                 conditions: conditions._readyConditions
                 atProvider: {
@@ -108,6 +114,7 @@ _test5: metav1alpha1.CompositionTest {
     spec.observedResources: _test4.spec.observedResources + [
         helmv1beta1.Release {
             **resources._ingress
+            metadata.name = "solution-idp-ingress"
             status: {
                 conditions: conditions._readyConditions
                 atProvider: {
@@ -128,6 +135,7 @@ _test6: metav1alpha1.CompositionTest {
     spec.observedResources: _test5.spec.observedResources + [
         helmv1beta1.Release {
             **resources._externaldns
+            metadata.name = "solution-idp-external-dns"
             status: {
                 conditions: conditions._readyConditions
                 atProvider: {

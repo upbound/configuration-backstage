@@ -24,10 +24,12 @@ _xeks = platformawsv1alpha1.XEKS {
             }
             providerConfigName: "default"
             region: "us-west-2"
-            version: "1.31"
+            version: "1.34"
         }
         writeConnectionSecretToRef: {
-            name: "test123"
+            # The XR's metadata.uid: the render harness sets it to a fake one
+            # derived from the XR's GVK, namespace and name.
+            name: "52800f50-08c2-55c1-bb34-c58a160537b3"
             namespace: "crossplane-system"
         }
     }

@@ -1,4 +1,12 @@
 [dependencies]
+  [dependencies.json_merge_patch]
+    name = "json_merge_patch"
+    full_name = "json_merge_patch_0.1.1"
+    version = "0.1.1"
+    sum = "o1aamShk1L2MGjnN9u3IErRZ3xBNDxgmFxXsGVMt8Wk="
+    reg = "ghcr.io"
+    repo = "kcl-lang/json_merge_patch"
+    oci_tag = "0.1.1"
   [dependencies.model]
     name = "model"
     full_name = "models_0.0.1"
@@ -10,11 +18,3 @@
     name = "models"
     full_name = "models_0.0.1"
     version = "0.0.1"
-  [dependencies.strategic_merge_patch]
-    name = "strategic_merge_patch"
-    full_name = "strategic_merge_patch_0.1.1"
-    version = "0.1.1"
-    sum = "ShCE30XjUQ8qbVB8TIbDDMkO+dQRR98JaS/vwVn3fI0="
-    reg = "ghcr.io"
-    repo = "kcl-lang/strategic_merge_patch"
-    oci_tag = "0.1.1"
