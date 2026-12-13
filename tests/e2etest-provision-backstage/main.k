@@ -96,7 +96,7 @@ _items = [
                                     iam: {
                                         principalArn: "arn:aws:iam::609897127049:role/solutions-e2e-provider-aws"
                                     }
-                                    version: "1.31"
+                                    version: "1.34"
                                     nodes: {
                                         count: 8
                                         instanceType: "t3.small"

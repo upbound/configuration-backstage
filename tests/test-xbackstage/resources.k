@@ -24,7 +24,7 @@ _xeks = platformawsv1alpha1.XEKS {
             }
             providerConfigName: "default"
             region: "us-west-2"
-            version: "1.31"
+            version: "1.34"
         }
         writeConnectionSecretToRef: {
             # The XR's metadata.uid: the render harness sets it to a fake one
