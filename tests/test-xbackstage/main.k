@@ -21,6 +21,7 @@ _test1 = metav1alpha1.CompositionTest {
     spec.assertResources: [
         resources._xeks
         resources._xnetwork
+        resources._xeksUsageXnetwork
     ]
 }
 

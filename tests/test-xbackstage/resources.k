@@ -432,3 +432,22 @@ _ingressUsageLb = apiextensionsv1alpha1.Usage {
         }
     }
 }
+
+_xeksUsageXnetwork = apiextensionsv1alpha1.Usage {
+    metadata.annotations: {
+        "crossplane.io/composition-resource-name" = "xeks-usage-xnetwork"
+    }
+    spec: {
+        replayDeletion: True
+        by: {
+            apiVersion: "aws.platform.upbound.io/v1alpha1"
+            kind: "XEKS"
+            resourceSelector.matchControllerRef: True
+        }
+        of: {
+            apiVersion: "aws.platform.upbound.io/v1alpha1"
+            kind: "XNetwork"
+            resourceSelector.matchControllerRef: True
+        }
+    }
+}
