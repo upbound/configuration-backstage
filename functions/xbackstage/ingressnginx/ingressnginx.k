@@ -80,5 +80,33 @@ ingressnginx = lambda iconfig: IngressNginx -> any {
                     }
                 }
             }
+
+        # The LB controller must outlive the ingress Service: it deletes the
+        # Service's NLB, which would otherwise stay and block the VPC's deletion.
+        if (utils.exists("{}-lb-controller".format(iconfig.name),iconfig.ocds) and (utils.ready(utils.get(iconfig.ocds, iconfig.dependsOn, {})) or utils.exists("{}-ingress".format(iconfig.name),iconfig.ocds))) or utils.exists("{}-ingress-usage-lb".format(iconfig.name),iconfig.ocds):
+            apiextensionsv1alpha1.Usage {
+                metadata: utils._metadata("{}-ingress-usage-lb".format(iconfig.name))
+                spec: {
+                    replayDeletion: True
+                    by: {
+                        apiVersion: "helm.crossplane.io/v1beta1"
+                        kind: "Release"
+                        resourceSelector: {
+                            matchLabels: {
+                                type: "{}-ingress".format(iconfig.name)
+                            }
+                        }
+                    }
+                    of: {
+                        apiVersion: "helm.crossplane.io/v1beta1"
+                        kind: "Release"
+                        resourceSelector: {
+                            matchLabels: {
+                                type: "{}-lb-controller".format(iconfig.name)
+                            }
+                        }
+                    }
+                }
+            }
     ]
 }

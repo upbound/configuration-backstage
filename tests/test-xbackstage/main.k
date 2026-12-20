@@ -63,6 +63,8 @@ _test2 = metav1alpha1.CompositionTest {
     ]
     spec.assertResources: _test1.spec.assertResources + [
         resources._lbcontoller
+        resources._lbcontrollerUsagePi
+        resources._lbcontrollerPi
     ]
 }
 
@@ -105,6 +107,7 @@ _test4: metav1alpha1.CompositionTest {
     spec.extraResources: _test3.spec.extraResources
     spec.assertResources: _test3.spec.assertResources + [
         resources._ingress
+        resources._ingressUsageLb
     ]
 }
 
