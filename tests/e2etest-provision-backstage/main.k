@@ -4,7 +4,9 @@ import models.io.upbound.sa.v1alpha1 as sav1alpha1
 
 _items = [
     metav1alpha1.E2ETest {
-        metadata.name: ""
+        # up names the control plane <project>-uptest-<name>; the e2e
+        # workflow's teardown and leak check only find it with a name.
+        metadata.name: "backstage"
         spec = {
             crossplane.autoUpgrade.channel: "Rapid"
             defaultConditions: ["Ready"]

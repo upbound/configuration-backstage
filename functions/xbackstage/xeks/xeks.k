@@ -1,4 +1,5 @@
 import models.io.upbound.platform.aws.v1alpha1 as awsv1alpha1
+import models.io.crossplane.apiextensions.v1alpha1 as apiextensionsv1alpha1
 import utils
 
 xeks = lambda config: XEKS -> any {
@@ -36,6 +37,30 @@ xeks = lambda config: XEKS -> any {
                 writeConnectionSecretToRef: {
                     name: config.uid
                     namespace: "crossplane-system"
+                }
+            }
+        }
+
+        # Keep the network until the cluster is deleted: without its routes
+        # the nodes lose AWS API access, so in-cluster controllers can't
+        # clean up (e.g. the ingress NLB).
+        apiextensionsv1alpha1.Usage {
+            metadata: utils._metadata("xeks-usage-xnetwork")
+            spec: {
+                replayDeletion: True
+                by: {
+                    apiVersion: "aws.platform.upbound.io/v1alpha1"
+                    kind: "XEKS"
+                    resourceSelector: {
+                        matchControllerRef: True
+                    }
+                }
+                of: {
+                    apiVersion: "aws.platform.upbound.io/v1alpha1"
+                    kind: "XNetwork"
+                    resourceSelector: {
+                        matchControllerRef: True
+                    }
                 }
             }
         }

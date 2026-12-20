@@ -1,5 +1,6 @@
 import models.io.upbound.platform.aws.v1alpha1 as platformawsv1alpha1
 import models.io.crossplane.helm.v1beta1 as helmv1beta1
+import models.io.crossplane.apiextensions.v1alpha1 as apiextensionsv1alpha1
 
 _xeks = platformawsv1alpha1.XEKS {
     metadata: {
@@ -376,6 +377,77 @@ _externaldns = helmv1beta1.Release {
                     minAvailable: 1
                 }
             }
+        }
+    }
+}
+_lbcontrollerUsagePi = apiextensionsv1alpha1.Usage {
+    metadata.annotations: {
+        "crossplane.io/composition-resource-name" = "solution-idp-lb-controller-usage-pi"
+    }
+    spec: {
+        replayDeletion: True
+        by: {
+            apiVersion: "helm.crossplane.io/v1beta1"
+            kind: "Release"
+            resourceSelector.matchLabels.type: "solution-idp-lb-controller"
+        }
+        of: {
+            apiVersion: "aws.platform.upbound.io/v1alpha1"
+            kind: "XPodIdentity"
+            resourceSelector: {
+                matchControllerRef: True
+                matchLabels.type: "solution-idp-lb-controller-pi"
+            }
+        }
+    }
+}
+
+# Only the label the Usage selects on; the rest of the XPodIdentity is untouched.
+_lbcontrollerPi = {
+    apiVersion: "aws.platform.upbound.io/v1alpha1"
+    kind: "XPodIdentity"
+    metadata: {
+        annotations: {
+            "crossplane.io/composition-resource-name" = "solution-idp-lb-controller-pi"
+        }
+        labels.type: "solution-idp-lb-controller-pi"
+    }
+}
+
+_ingressUsageLb = apiextensionsv1alpha1.Usage {
+    metadata.annotations: {
+        "crossplane.io/composition-resource-name" = "solution-idp-ingress-usage-lb"
+    }
+    spec: {
+        replayDeletion: True
+        by: {
+            apiVersion: "helm.crossplane.io/v1beta1"
+            kind: "Release"
+            resourceSelector.matchLabels.type: "solution-idp-ingress"
+        }
+        of: {
+            apiVersion: "helm.crossplane.io/v1beta1"
+            kind: "Release"
+            resourceSelector.matchLabels.type: "solution-idp-lb-controller"
+        }
+    }
+}
+
+_xeksUsageXnetwork = apiextensionsv1alpha1.Usage {
+    metadata.annotations: {
+        "crossplane.io/composition-resource-name" = "xeks-usage-xnetwork"
+    }
+    spec: {
+        replayDeletion: True
+        by: {
+            apiVersion: "aws.platform.upbound.io/v1alpha1"
+            kind: "XEKS"
+            resourceSelector.matchControllerRef: True
+        }
+        of: {
+            apiVersion: "aws.platform.upbound.io/v1alpha1"
+            kind: "XNetwork"
+            resourceSelector.matchControllerRef: True
         }
     }
 }

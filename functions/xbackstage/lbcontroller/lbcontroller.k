@@ -66,8 +66,41 @@ lbcontroller = lambda config: LBController -> any {
                 }
             }
 
+        # The controller deletes the ingress NLB on teardown, so it needs its
+        # AWS identity until its Release is gone.
+        if utils.ready(utils.get(config.ocds, config.dependsOn, {}), "conditions") or utils.exists("{}-lb-controller-usage-pi".format(config.name),config.ocds):
+            apiextensionsv1alpha1.Usage {
+                metadata: utils._metadata("{}-lb-controller-usage-pi".format(config.name))
+                spec: {
+                    replayDeletion: True
+                    by: {
+                        apiVersion: "helm.crossplane.io/v1beta1"
+                        kind: "Release"
+                        resourceSelector: {
+                            matchLabels: {
+                                type: "{}-lb-controller".format(config.name)
+                            }
+                        }
+                    }
+                    of: {
+                        apiVersion: "aws.platform.upbound.io/v1alpha1"
+                        kind: "XPodIdentity"
+                        resourceSelector: {
+                            matchControllerRef: True
+                            matchLabels: {
+                                type: "{}-lb-controller-pi".format(config.name)
+                            }
+                        }
+                    }
+                }
+            }
+
         awsv1alpha1.XPodIdentity {
-            metadata: utils._metadata(config.name + "-lb-controller-pi")
+            metadata: utils._metadata(config.name + "-lb-controller-pi") | {
+                labels: {
+                    type: "{}-lb-controller-pi".format(config.name)
+                }
+            }
             spec: {
                 parameters: {
                     deletionPolicy: config.deletionPolicy
