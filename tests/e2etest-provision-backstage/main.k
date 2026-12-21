@@ -34,6 +34,9 @@ _items = [
                                 repository: "upbound/backstage"
                                 tag: "v0.1.0"
                             }
+                            # The PostgreSQL PVC outlives helm uninstall, so a
+                            # persistent test database would leave its volume behind.
+                            postgresql.persistence.enabled: False
                             config = {
                                 app = {
                                     title: "e2e-backstage"

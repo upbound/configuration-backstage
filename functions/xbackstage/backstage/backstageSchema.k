@@ -24,6 +24,8 @@ schema Backstage:
     dependsOn : str, required
         Specifies a dependency on another resource. This ensures that the Backstage
         deployment is created only after the specified resource has been successfully provisioned.
+    postgresqlPersistence : bool, default is True, optional
+        Store the bundled PostgreSQL data on a PersistentVolumeClaim instead of an emptyDir.
     """
 
     name: str
@@ -35,6 +37,7 @@ schema Backstage:
     deletionPolicy: str
     ocds: any
     dependsOn: str
+    postgresqlPersistence?: bool = True
 
 schema Ingress:
     r"""

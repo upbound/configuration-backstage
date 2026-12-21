@@ -263,6 +263,29 @@ _backstage = helmv1beta1.Release {
                             userPasswordKey: "password"
                         }
                     }
+                    primary: {
+                        persistence: {
+                            enabled: True
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+_backstageNoPgPersistence = {
+    apiVersion: "helm.crossplane.io/v1beta1"
+    kind: "Release"
+    metadata.annotations: {
+        "crossplane.io/composition-resource-name" = "solution-idp-backstage"
+    }
+    spec.forProvider.values: {
+        postgresql: {
+            enabled: True
+            primary: {
+                persistence: {
+                    enabled: False
                 }
             }
         }

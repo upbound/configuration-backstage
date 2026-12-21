@@ -124,6 +124,8 @@ if oxr.spec.parameters.infrastructure.eks.enabled or (oxr.spec.parameters.infras
         deletionPolicy: oxr.spec.parameters.deletionPolicy
         ocds: _ocds
         dependsOn: "{}-external-dns".format(oxr.metadata.name)
+        # Unset counts as the XRD default (true).
+        postgresqlPersistence: oxr.spec.parameters.postgresql?.persistence?.enabled != False
     })
 
     if oxr.spec.parameters.secretSync:

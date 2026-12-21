@@ -154,4 +154,66 @@ _test6: metav1alpha1.CompositionTest {
     ]
 }
 
-items = [_test1, _test2, _test3, _test4, _test5, _test6]
+_test7: metav1alpha1.CompositionTest {
+    metadata.name: "backstage-no-postgresql-persistence"
+    spec = {
+        compositionPath: _spec.spec.compositionPath
+        xrdPath: _spec.spec.xrdPath
+        timeoutSeconds: _spec.spec.timeoutSeconds
+        validate: False
+        xr: {
+            apiVersion: "sa.upbound.io/v1alpha1"
+            kind: "XBackstage"
+            metadata.name: "solution-idp"
+            spec.parameters: {
+                id: "solution-idp-non-prod-frontend"
+                region: "us-west-2"
+                deletionPolicy: "Delete"
+                providerConfigName: "default"
+                ingress: {
+                    enabled: True
+                    host: "backstage-solution-idp.upboundrocks.cloud"
+                    clusterIssuer: "letsencrypt-prod"
+                    className: "nginx"
+                }
+                replicas: 1
+                image: {
+                    registry: "xpkg.upbound.io"
+                    repository: "upbound/backstage"
+                    tag: "v0.1.0"
+                }
+                config: {}
+                postgresql.persistence.enabled: False
+                infrastructure: {
+                    ingressNginx.enabled: True
+                    certManager.enabled: True
+                    lbController.enabled: True
+                    externalDNS: {
+                        enabled: True
+                        route53ZoneId: "Z0115025YFQ7ZQF6BJ6N"
+                    }
+                    eks: {
+                        enabled: True
+                        accessConfig: {
+                            bootstrapClusterCreatorAdminPermissions: True
+                            authenticationMode: "API"
+                        }
+                        iam.principalArn: "arn:aws:iam::123456789012:role/admin"
+                        version: "1.34"
+                        nodes: {
+                            count: 1
+                            instanceType: "t3.small"
+                        }
+                    }
+                }
+            }
+        }
+        observedResources: _test6.spec.observedResources
+        extraResources: _test6.spec.extraResources
+        assertResources: [
+            resources._backstageNoPgPersistence
+        ]
+    }
+}
+
+items = [_test1, _test2, _test3, _test4, _test5, _test6, _test7]
