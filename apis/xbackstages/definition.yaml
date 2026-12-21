@@ -110,6 +110,22 @@ spec:
                           type: string
                           description: Ingress class name to use (e.g., nginx).
                           default: nginx
+                    postgresql:
+                      type: object
+                      description: Settings for the PostgreSQL database bundled with the Backstage chart.
+                      properties:
+                        persistence:
+                          type: object
+                          description: Storage for the bundled PostgreSQL.
+                          properties:
+                            enabled:
+                              type: boolean
+                              description: >-
+                                Store PostgreSQL data on a PersistentVolumeClaim. The claim is kept
+                                when the XBackstage is deleted, so the data survives. Set to false
+                                for throwaway environments: data then lives in an emptyDir and is
+                                lost whenever the PostgreSQL pod restarts.
+                              default: true
                     secretSync:
                       type: array
                       items:

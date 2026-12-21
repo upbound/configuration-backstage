@@ -241,6 +241,11 @@ backstage = lambda config: Backstage -> any {
                                         userPasswordKey: "password"
                                     }
                                 }
+                                primary: ValuesSchemaPostgresqlPrimary {
+                                    persistence: ValuesSchemaPostgresqlPrimaryPersistence {
+                                        enabled: config.postgresqlPersistence
+                                    }
+                                }
                             }
                         }
                     }

@@ -6172,6 +6172,7 @@ schema ValuesSchemaPostgresql:
     auth : ValuesSchemaPostgresqlAuth, optional
     metrics : ValuesSchemaPostgresqlMetrics, optional
     persistence : ValuesSchemaPostgresqlPersistence, optional
+    primary : ValuesSchemaPostgresqlPrimary, optional
     replication : ValuesSchemaPostgresqlReplication, optional
     resources : ValuesSchemaPostgresqlResources, optional
         Configure resource requests
@@ -6183,6 +6184,7 @@ schema ValuesSchemaPostgresql:
     auth?: ValuesSchemaPostgresqlAuth
     metrics?: ValuesSchemaPostgresqlMetrics
     persistence?: ValuesSchemaPostgresqlPersistence
+    primary?: ValuesSchemaPostgresqlPrimary
     replication?: ValuesSchemaPostgresqlReplication
     resources?: ValuesSchemaPostgresqlResources
     volumePermissions?: ValuesSchemaPostgresqlVolumePermissions
@@ -6243,6 +6245,29 @@ schema ValuesSchemaPostgresqlPersistence:
     """
 
     size?: str
+
+schema ValuesSchemaPostgresqlPrimary:
+    r"""
+    ValuesSchemaPostgresqlPrimary
+
+    Attributes
+    ----------
+    persistence : ValuesSchemaPostgresqlPrimaryPersistence, optional
+    """
+
+    persistence?: ValuesSchemaPostgresqlPrimaryPersistence
+
+schema ValuesSchemaPostgresqlPrimaryPersistence:
+    r"""
+    ValuesSchemaPostgresqlPrimaryPersistence
+
+    Attributes
+    ----------
+    enabled : bool, optional
+        Enable PostgreSQL primary data persistence using a PVC
+    """
+
+    enabled?: bool
 
 schema ValuesSchemaPostgresqlReplication:
     r"""
